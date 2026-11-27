@@ -101,7 +101,7 @@
     <!-- Tooltip (Positioned relative to the card wrapper) -->
     <div 
       v-show="tooltip.show"
-      class="absolute z-50 pointer-events-none bg-[#6E7681] text-white text-[12px] px-3 py-1.5 rounded-md shadow-lg transform -translate-x-1/2 -translate-y-full mb-2 transition-opacity duration-150"
+      class="absolute z-50 pointer-events-none bg-[#6E7681] text-white text-[12px] px-3 py-1.5 rounded-lg shadow-lg transform -translate-x-1/2 -translate-y-full mb-2 transition-opacity duration-150"
       :style="{ left: `${tooltip.x}px`, top: `${tooltip.y}px`, opacity: tooltip.show ? 1 : 0 }"
     >
       <div class="relative whitespace-nowrap">

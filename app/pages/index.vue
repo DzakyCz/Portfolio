@@ -23,16 +23,16 @@
           <div class="max-w-2xl text-center lg:text-left flex flex-col items-center lg:items-start">
             
             <!-- Headline: Stacked & Strong -->
-            <h1 class="text-5xl sm:text-6xl md:text-8xl font-black tracking-tighter mb-6 leading-[1.05] md:leading-[0.9] pb-1 flex flex-col">
-              <span class="text-slate-900 dark:text-white">Dzaky Dhiya</span>
-              <span class="bg-gradient-to-r from-accent-light via-accent to-accent-dark bg-clip-text text-transparent">Ul-Haq</span>
+            <h1 class="mb-6 flex flex-col tracking-tighter leading-[1.05] md:leading-[0.9] pb-1 text-slate-900 dark:text-white">
+              <span data-hero="title-a" class="text-4xl sm:text-5xl md:text-6xl font-semibold">Dzaky Dhiya</span>
+              <span data-hero="title-b" class="text-5xl sm:text-6xl md:text-8xl font-black">Ul-Haq</span>
             </h1>
 
             <!-- Separator -->
-            <div class="max-w-md w-full h-px bg-slate-200 dark:bg-slate-800/80 mb-6" />
+            <div data-hero="rule" class="max-w-md w-full h-px bg-slate-200 dark:bg-slate-800/80 mb-6 origin-left" />
 
             <!-- Subtitle: Minimalist, Elegant & Animated -->
-            <div class="text-xs md:text-sm text-slate-500/80 dark:text-slate-400/70 mb-10 max-w-md leading-relaxed font-mono tracking-wide h-[4.5rem] lg:h-auto">
+            <div data-hero="sub" class="text-sm md:text-base text-slate-500/80 dark:text-slate-400/70 mb-10 max-w-md leading-relaxed h-[4.5rem] lg:h-auto">
               <UiTypingEffect 
                 text="Welcome to my portfolio. Turning ideas into intelligent solutions through AI research, Machine Learning, and user-centered design."
                 :speed="30"
@@ -41,14 +41,14 @@
             </div>
 
             <!-- Buttons: Redesigned CTAs -->
-            <div class="flex flex-row flex-wrap justify-center lg:justify-start gap-4 items-center">
+            <div data-hero="cta" class="flex flex-row flex-wrap justify-center lg:justify-start gap-4 items-center">
               <NuxtLink :to="cvUrl || '/resume'" target="_blank">
                 <UiInteractiveHoverButton variant="outline" hoverText="Click to Download">
                   <Icon name="mdi:download-outline" class="w-4 h-4" />
                   <span>Download CV</span>
                 </UiInteractiveHoverButton>
               </NuxtLink>
-              <a href="#contact" class="h-[42px] px-6 flex items-center justify-center gap-2 bg-slate-900 text-white rounded-full font-semibold text-sm shadow-lg shadow-black/20 hover:shadow-black/40 hover:-translate-y-0.5 transition-all" @click.prevent="scrollTo('contact')">
+              <a href="#contact" class="h-[42px] px-6 flex items-center justify-center gap-2 bg-accent text-[#090d0b] rounded-full font-semibold text-sm shadow-lg shadow-accent/20 hover:shadow-accent/40 hover:-translate-y-0.5 transition-[box-shadow,transform] duration-200" @click.prevent="scrollTo('contact')">
                 <Icon name="mdi:email-outline" class="w-4 h-4" />
                 Contact Me
               </a>
@@ -56,15 +56,15 @@
           </div>
 
           <!-- Right side: Profile Card -->
-          <div class="relative w-full max-w-xs group">
+          <div data-hero="photo" class="relative w-full max-w-xs group">
             <!-- Floating animation wrapper -->
             <div class="animate-float-slow will-change-transform">
               <!-- Glow background effect - green accent on hover -->
-              <div class="absolute -inset-4 bg-gradient-to-br from-accent/20 to-accent-light/10 blur-3xl rounded-3xl opacity-0 group-hover:opacity-60 transition-opacity duration-700 pointer-events-none" />
+              <div class="absolute -inset-4 bg-gradient-to-br from-accent/20 to-accent-light/10 blur-3xl rounded-2xl opacity-0 group-hover:opacity-60 transition-opacity duration-700 pointer-events-none" />
               
               <div class="relative z-10">
                 <!-- Profile Card Container -->
-                <div class="overflow-hidden rounded-2xl lg:rounded-3xl shadow-xl hover:shadow-2xl transition-all duration-500 group">
+                <div class="overflow-hidden rounded-2xl lg:rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-500 group">
                   <!-- Image wrapper with 2:3 aspect ratio -->
                   <div class="relative overflow-hidden aspect-[2/3]">
                     <!-- Profile image -->
@@ -98,7 +98,7 @@
 
       <!-- Scroll Down Indicator -->
       <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-slate-400/60 dark:text-slate-500/50 animate-bounce-slow pointer-events-none">
-        <span class="text-[10px] uppercase tracking-[0.2em] font-medium">Scroll down to get to know me better</span>
+        <span class="text-xs font-medium">Scroll down to get to know me better</span>
         <Icon name="mdi:chevron-down" class="w-5 h-5" />
       </div>
     </section>
@@ -116,7 +116,7 @@
         <div class="grid lg:grid-cols-3 gap-6 relative z-10 min-w-0 [&>*]:min-w-0">
 
           <!-- ── Row 1: Profile (Left) & Bio (Right) ── -->
-          <ScrollReveal animation="fade-up" :delay="0" class="lg:col-span-1 lg:self-stretch">
+          <div class="lg:col-span-1 lg:self-stretch">
             <div class="group h-full relative overflow-hidden rounded-2xl border border-white/5 bg-[#121814]/80 backdrop-blur-sm transition-all duration-300 hover:border-accent/20 hover:shadow-[0_0_30px_rgba(124,203,118,0.12)]">
               <!-- Portrait Photo Only with Home Page Effects & Darkened Tone -->
               <div class="relative h-full min-h-[400px] w-full overflow-hidden">
@@ -140,11 +140,11 @@
                 </div>
               </div>
             </div>
-          </ScrollReveal>
+          </div>
 
           <div class="lg:col-span-2 flex flex-col justify-start">
             <!-- Main Bio & Tags -->
-            <ScrollReveal animation="fade-up" :delay="150" class="h-full">
+            <div class="h-full">
               <div class="glass-card !bg-[#121814] h-full p-5 sm:p-7 transition-all duration-300 hover:border-white/10 relative overflow-hidden group flex flex-col justify-center">
                 <!-- Optional background glow -->
                 <div class="absolute -top-32 -right-32 w-64 h-64 bg-accent/10 rounded-full blur-[60px] group-hover:bg-accent/20 transition-colors duration-700 pointer-events-none"></div>
@@ -168,21 +168,21 @@
                   </p>
                 </div>
               </div>
-            </ScrollReveal>
+            </div>
           </div>
 
           <!-- ── Row 2: GitHub Calendar (Left) & Socials (Right) ── -->
-          <ScrollReveal animation="fade-up" :delay="200" class="lg:col-span-2 flex items-center justify-start w-full min-w-0 max-w-full overflow-hidden relative z-20">
+          <div class="lg:col-span-2 flex items-center justify-start w-full min-w-0 max-w-full overflow-hidden relative z-20">
             <GitHubCalendar 
               username="DzakyCz" 
               avatar-url="https://github.com/DzakyCz.png?size=120"
               class="w-full justify-start max-w-full mt-2"
             />
-          </ScrollReveal>
+          </div>
 
-          <ScrollReveal animation="fade-up" :delay="300" class="lg:col-span-1 flex items-center justify-center lg:justify-end w-full">
+          <div class="lg:col-span-1 flex items-center justify-center lg:justify-end w-full">
             <SocialAnimatedList />
-          </ScrollReveal>
+          </div>
         </div>
       </SectionWrapper>
     </section>
@@ -205,12 +205,7 @@
         <!-- Category Groups -->
         <div class="space-y-4 sm:space-y-6">
           
-          <ScrollReveal
-            v-for="(group, i) in hardcodedTechStack"
-            :key="group.category"
-            animation="fade-up"
-            :delay="i * 100"
-          >
+          <div v-for="(group, i) in hardcodedTechStack" :key="group.category">
             <div class="flex flex-col">
               <!-- Category Title -->
               <h3 class="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-2 ml-1">
@@ -232,7 +227,7 @@
                 </div>
               </div>
             </div>
-          </ScrollReveal>
+          </div>
           
         </div>
 
@@ -264,13 +259,7 @@
           </button>
 
           <div ref="projectCarouselRef" class="project-carousel-track">
-            <ScrollReveal
-              v-for="(project, i) in projects"
-              :key="project.title"
-              animation="scale"
-              :delay="i * 100"
-              class="project-carousel-slide"
-            >
+            <div v-for="(project, i) in projects" :key="project.title" class="project-carousel-slide">
               <ProjectCard
                 :title="project.title"
                 :description="project.description"
@@ -281,7 +270,7 @@
                 :demo="project.demo"
                 @select="selectedProject = project"
               />
-            </ScrollReveal>
+            </div>
           </div>
 
           <button
@@ -317,17 +306,12 @@
           />
 
           <div class="space-y-1">
-            <ScrollReveal
-              v-for="(exp, index) in experiences"
-              :key="index"
-              animation="fade-up"
-              :delay="index * 60"
-            >
+            <div v-for="(exp, index) in experiences" :key="index">
               <div class="relative flex items-center gap-2 sm:gap-3 group">
                 <!-- Date label (left side) -->
                 <div class="w-[4.5rem] sm:w-28 shrink-0 text-right pr-2 sm:pr-3">
                   <span class="text-[11px] sm:text-xs text-gray-500 dark:text-gray-400 font-semibold leading-tight block">{{ (exp.period.split(' · ')[0] ?? '').split(' - ')[0] ?? '' }}</span>
-                  <span class="text-[10px] sm:text-[11px] text-gray-400 dark:text-gray-600 font-mono mt-0.5 inline-block">{{ (exp.period.split(' · ')[0] ?? '').split(' - ')[1] ?? '' }}</span>
+                  <span class="text-[10px] sm:text-[11px] text-gray-400 dark:text-gray-600 mt-0.5 inline-block tabular-nums">{{ (exp.period.split(' · ')[0] ?? '').split(' - ')[1] ?? '' }}</span>
                 </div>
 
                 <!-- Animated dot on timeline -->
@@ -379,7 +363,7 @@
                   </MagicCard>
                 </div>
               </div>
-            </ScrollReveal>
+            </div>
           </div>
         </div>
       </SectionWrapper>
@@ -406,12 +390,7 @@
           </button>
 
           <div ref="certificateCarouselRef" class="certificate-carousel-track">
-            <ScrollReveal
-              v-for="(cert, i) in certificates"
-              :key="cert.title + i"
-              animation="fade-up"
-              class="certificate-carousel-slide"
-            >
+            <div v-for="(cert, i) in certificates" :key="cert.title + i" class="certificate-carousel-slide">
               <CertificateCard
                 :title="cert.title"
                 :description="cert.description"
@@ -420,7 +399,7 @@
                 :credential-url="cert.credentialUrl"
                 @select="selectedCert = cert"
               />
-            </ScrollReveal>
+            </div>
           </div>
 
           <button
@@ -448,7 +427,7 @@
       >
         <div class="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center w-full">
           <!-- Left Side: Contact Info -->
-          <ScrollReveal animation="fade-right">
+          <div>
             <div class="space-y-6">
               <div>
                 <h3 class="text-sm font-semibold text-white mb-1">Contact Info</h3>
@@ -476,10 +455,10 @@
                 </div>
               </div>
             </div>
-          </ScrollReveal>
+          </div>
 
           <!-- Right Side: Form -->
-          <ScrollReveal animation="fade-left" :delay="100">
+          <div>
             <div class="space-y-4 text-center">
               <div>
                 <h3 class="text-base font-semibold text-white mb-1">Send a Message</h3>
@@ -491,7 +470,7 @@
                 </div>
               </div>
             </div>
-          </ScrollReveal>
+          </div>
         </div>
       </SectionWrapper>
     </section>
@@ -505,6 +484,14 @@
 <script setup lang="ts">
 useHead({
   title: "Dzaky | Personal Portfolio Website",
+  // Without scripting the GSAP entrance never runs, so the hero text must not
+  // stay at the opacity:0 that CSS sets for it.
+  noscript: [
+    {
+      innerHTML:
+        '<style>[data-hero]{opacity:1 !important;transform:none !important}</style>',
+    },
+  ],
 });
 
 const scrollTo = (id: string) => {
@@ -524,30 +511,166 @@ const progressLineRef = ref<HTMLElement | null>(null);
 const experienceProgress = ref(0);
 const activeDots = ref<number[]>([]);
 
-const calculateExperienceProgress = () => {
-  if (!experienceSectionRef.value || !progressLineRef.value) return;
-  const rect = experienceSectionRef.value.getBoundingClientRect();
-  const windowHeight = window.innerHeight;
-  const progress = (windowHeight * 0.6 - rect.top) / rect.height;
-  experienceProgress.value = Math.max(0, Math.min(1, progress));
+/**
+ * The experience timeline is this page's one scroll-driven moment.
+ *
+ * It used to run on every scroll event, reading getBoundingClientRect() for the
+ * section, the progress line and every dot — a forced synchronous layout per
+ * event. ScrollTrigger measures once and recalculates only on refresh, so the
+ * same effect costs no layout while scrolling.
+ */
+let experienceCtx: { revert: () => void } | null = null;
+let experienceObservers: IntersectionObserver[] = [];
 
-  const lineBottomY = progressLineRef.value.getBoundingClientRect().bottom;
-  const dots = experienceSectionRef.value.querySelectorAll('.experience-dot');
-  const newActive: number[] = [];
-  Array.from(dots).forEach((dot, i) => {
-    const dr = dot.getBoundingClientRect();
-    if (dr.top + dr.height / 2 <= lineBottomY) newActive.push(i);
-  });
-  activeDots.value = newActive;
+const teardownExperience = () => {
+  experienceCtx?.revert();
+  experienceCtx = null;
+  experienceObservers.forEach((o) => o.disconnect());
+  experienceObservers = [];
+};
+
+/**
+ * The experience timeline is this page's one scroll-driven moment.
+ *
+ * Desktop scrubs it with ScrollTrigger, which rides the requestAnimationFrame
+ * loop Lenis already needs there, so it is effectively free.
+ *
+ * Touch devices get a one-shot reveal from IntersectionObserver instead.
+ * ScrollTrigger keeps gsap.ticker awake for the whole session, and on a phone
+ * there is no smooth-scroll loop for it to share — it would be a permanent
+ * animation frame loop bought for one decorative line.
+ */
+const buildExperienceTimeline = async () => {
+  const section = experienceSectionRef.value;
+  if (!section) return;
+
+  teardownExperience();
+
+  const dots = Array.from(section.querySelectorAll('.experience-dot'));
+  const scrubbable =
+    !window.matchMedia('(pointer: coarse)').matches &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!scrubbable) {
+    // Reveal the line once the section is reached, and light each dot as it
+    // arrives. Observers fire only on threshold crossings, never per frame.
+    const sectionObserver = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) experienceProgress.value = 1;
+      },
+      { rootMargin: '-40% 0px -40% 0px' },
+    );
+    sectionObserver.observe(section);
+    experienceObservers.push(sectionObserver);
+
+    dots.forEach((dot, i) => {
+      const o = new IntersectionObserver(
+        ([entry]) => {
+          if (entry?.isIntersecting) {
+            if (!activeDots.value.includes(i)) activeDots.value = [...activeDots.value, i];
+          } else if (entry && entry.boundingClientRect.top > 0) {
+            activeDots.value = activeDots.value.filter((d) => d !== i);
+          }
+        },
+        { rootMargin: '0px 0px -40% 0px' },
+      );
+      o.observe(dot);
+      experienceObservers.push(o);
+    });
+    return;
+  }
+
+  const { $gsap } = useNuxtApp() as any;
+  if (!$gsap) return;
+  const { ScrollTrigger } = await import('gsap/ScrollTrigger');
+  $gsap.registerPlugin(ScrollTrigger);
+
+  experienceCtx = $gsap.context(() => {
+    ScrollTrigger.create({
+      trigger: section,
+      start: 'top 60%',
+      end: 'bottom 60%',
+      onUpdate: (self: any) => {
+        experienceProgress.value = self.progress;
+      },
+    });
+
+    dots.forEach((dot, i) => {
+      ScrollTrigger.create({
+        trigger: dot,
+        start: 'top 60%',
+        onEnter: () => {
+          if (!activeDots.value.includes(i)) activeDots.value = [...activeDots.value, i];
+        },
+        onLeaveBack: () => {
+          activeDots.value = activeDots.value.filter((d) => d !== i);
+        },
+      });
+    });
+  }, section);
+
+  // ScrollTrigger caches start/end positions when it is created, and the cards
+  // in this section keep growing as their fonts and images arrive.
+  const refresh = () => ScrollTrigger.refresh();
+  requestAnimationFrame(refresh);
+  document.fonts?.ready?.then(refresh);
+  if (document.readyState !== 'complete') {
+    window.addEventListener('load', refresh, { once: true });
+  }
 };
 
 onMounted(() => {
-  window.addEventListener('scroll', calculateExperienceProgress, { passive: true });
-  calculateExperienceProgress();
+  // The list is rendered from fetched data, so wait for it before measuring.
+  watch(
+    experiences,
+    async () => {
+      await nextTick();
+      buildExperienceTimeline();
+    },
+    { immediate: true, flush: 'post' },
+  );
 });
 
-onUnmounted(() => {
-  window.removeEventListener('scroll', calculateExperienceProgress);
+onUnmounted(teardownExperience);
+
+/**
+ * The hero's entrance: one orchestrated sequence, once, on load.
+ *
+ * The portrait is the LCP element, so it is never faded in — only moved.
+ * Fading it would delay Largest Contentful Paint by the length of the
+ * entrance. Text may fade, because it is not what LCP measures here.
+ */
+const runHeroEntrance = () => {
+  const { $gsap, $reducedMotion } = useNuxtApp() as any;
+  if (!$gsap) return;
+
+  const q = (sel: string) => document.querySelector(`[data-hero="${sel}"]`);
+  const text = ['title-a', 'title-b', 'rule', 'sub', 'cta'].map(q).filter(Boolean);
+  const photo = q('photo');
+
+  if ($reducedMotion) {
+    $gsap.set(text, { opacity: 1, y: 0, scaleX: 1, clearProps: 'transform' });
+    return;
+  }
+
+  const tl = $gsap.timeline({ defaults: { ease: 'power3.out' } });
+  tl.to(text, { opacity: 1, y: 0, duration: 0.7, stagger: 0.08 }, 0);
+  if (q('rule')) tl.fromTo(q('rule'), { scaleX: 0 }, { scaleX: 1, duration: 0.9 }, 0.15);
+  if (photo) tl.fromTo(photo, { y: 28 }, { y: 0, duration: 0.9 }, 0.1);
+};
+
+onMounted(() => {
+  // Hold the entrance until the splash has gone, otherwise it plays unseen.
+  if (!isLoading.value) {
+    runHeroEntrance();
+    return;
+  }
+  const stop = watch(isLoading, (loading) => {
+    if (!loading) {
+      stop();
+      nextTick(runHeroEntrance);
+    }
+  });
 });
 
 const selectedCert = ref<{
@@ -577,6 +700,8 @@ const scrollProjects = (direction: number) => {
  * This data is typically fetched during the splash screen phase to ensure
  * a smooth transition and that all components have necessary data immediately.
  */
+const { isLoading } = useLoading();
+
 const {
   projects,
   experiences,

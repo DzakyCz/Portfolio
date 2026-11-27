@@ -218,3 +218,25 @@ html.lenis, html.lenis body {
 .lenis.lenis-smooth iframe {
   pointer-events: none;
 }
+
+/* ── Hero entrance ────────────────────────────────────────────────────────
+ * The hero text starts hidden and GSAP brings it in once, on load.
+ *
+ * The portrait is deliberately NOT in this list: it is the Largest Contentful
+ * Paint element, and hiding it until an animation runs would push LCP out by
+ * the whole length of the entrance. It moves instead, which costs nothing.
+ */
+[data-hero="title-a"],
+[data-hero="title-b"],
+[data-hero="sub"],
+[data-hero="cta"] {
+  opacity: 0;
+}
+
+/* Nothing may stay hidden when the visitor asked for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  [data-hero] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

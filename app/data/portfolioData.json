@@ -63,6 +63,19 @@
   ],
 
   "projects": [
+        {
+      "id": 30,
+      "title": "Global Mandiri USK Website",
+      "description": "Designed and developed the corporate web platform and internal dashboard for PT Global Mandiri USK—the holding company driving strategic business units under Universitas Syiah Kuala's PTNBH transformation. Built with React and Next.js to present company profiles, business divisions, news updates, search, and career opportunities with a responsive interface.",
+      "techStack": "Next.js, React",
+      "githubUrl": "https://github.com/DzakyCz/Website-Global-Mandiri-USK",
+      "demoUrl": null,
+      "createdAt": "2026-11-27T15:30:53.9Z",
+      "icon": null,
+      "imageUrl": "/uploads/projects/gmu.webp",
+      "order": 0
+    },
+
     {
       "id": 6,
       "title": "Data Splitting Strategies for Down Syndrome Facial Classification: A Comparative Study Using EfficientNet-B0 and MobileNetV2",
@@ -106,7 +119,7 @@
       "id": 8,
       "title": "PAECO",
       "description": "Developed a digital tourism platform dedicated to promoting local destinations, cultural spots, and community-run services across the Pulo Aceh archipelago. By connecting travelers with island guides, local homestays, and hidden natural attractions, the application helps drive sustainable tourism and empower the local economy.",
-      "techStack": "TypeScript, CSS, JavaScript",
+      "techStack": "TypeScript, CSS, JavaScript, Next.js, React, Tailwind CSS",
       "githubUrl": "https://github.com/DzakyCz/PAECO",
       "demoUrl": null,
       "createdAt": "2026-09-09T09:18:45.233Z",

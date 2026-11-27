@@ -1,6 +1,7 @@
 import Lenis from 'lenis';
+import { gsap } from 'gsap';
 
-export default defineNuxtPlugin((nuxtApp) => {
+export default defineNuxtPlugin(async (nuxtApp) => {
   // Touch devices already have excellent native scrolling that runs on the
   // compositor thread. Replacing it with JS-driven scrolling is the main reason
   // a page feels heavy on a phone, so smooth scroll is desktop-only here.
@@ -15,32 +16,26 @@ export default defineNuxtPlugin((nuxtApp) => {
 
   const lenis = new Lenis({
     // `duration` and `lerp` are alternative easing modes and Lenis uses `lerp`
-    // for user-driven scrolling, so the `duration` that used to be set here had
-    // no effect. Only `lerp` is specified now.
+    // for user-driven scrolling, so setting both has no effect. Only `lerp`.
     lerp: 0.4,
-    // Was 0.8, which moved LESS than a native wheel notch and made scrolling
-    // feel sluggish by design. 1 keeps the smoothing without the drag.
+    // 1 keeps the smoothing without making a wheel notch travel less than native.
     wheelMultiplier: 1,
     infinite: false,
   });
 
-  let rafId = 0;
-  function raf(time: number) {
-    lenis.raf(time);
-    rafId = requestAnimationFrame(raf);
-  }
-  rafId = requestAnimationFrame(raf);
+  // Drive Lenis from GSAP's ticker instead of a second requestAnimationFrame
+  // loop of our own. On desktop this loop has to exist for smooth scroll
+  // regardless, so ScrollTrigger rides along on it for free.
+  const tick = (time: number) => lenis.raf(time * 1000);
+  gsap.ticker.add(tick);
+  gsap.ticker.lagSmoothing(0);
 
-  // Stop driving the loop when the tab is in the background.
-  const onVisibility = () => {
-    cancelAnimationFrame(rafId);
-    if (!document.hidden) rafId = requestAnimationFrame(raf);
-  };
-  document.addEventListener('visibilitychange', onVisibility);
+  const { ScrollTrigger } = await import('gsap/ScrollTrigger');
+  gsap.registerPlugin(ScrollTrigger);
+  lenis.on('scroll', ScrollTrigger.update);
 
   nuxtApp.hook('app:unmounted', () => {
-    cancelAnimationFrame(rafId);
-    document.removeEventListener('visibilitychange', onVisibility);
+    gsap.ticker.remove(tick);
     lenis.destroy();
   });
 
